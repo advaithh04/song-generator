@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Lyrics Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>🎵 Song Lyrics Generator</h1>
+    <p class="tagline">Tell it what kind of song you want and it'll write the lyrics.</p>
+
+    <div class="form-group">
+      <label for="prompt">What kind of song?</label>
+      <textarea
+        id="prompt"
+        placeholder="e.g. a sad indie song about missing someone after moving away"
+        rows="4"
+        maxlength="2000"
+      ></textarea>
+      <div class="form-meta">
+        <span id="char-count">0</span>/2000
+      </div>
+    </div>
+
+    <div class="examples">
+      <p>Examples — click to try:</p>
+      <ul>
+        <li><button onclick="setExample(this)">sad indie song about missing someone</button></li>
+        <li><button onclick="setExample(this)">high-energy Punjabi rap about ambition with lots of internal rhymes</button></li>
+        <li><button onclick="setExample(this)">romantic Bollywood duet between two people who secretly love each other</button></li>
+        <li><button onclick="setExample(this)">90s rock anthem about overcoming anxiety</button></li>
+        <li><button onclick="setExample(this)">dreamy lo-fi song about late nights and nostalgia</button></li>
+      </ul>
+    </div>
+
+    <button id="generate-btn" onclick="generateLyrics()">Generate Lyrics</button>
+
+    <div id="error-msg" class="error hidden"></div>
+
+    <div id="output" class="hidden">
+      <div class="output-bar">
+        <span>Output</span>
+        <div>
+          <button class="small-btn" id="copy-btn" onclick="copyLyrics()">Copy</button>
+          <button class="small-btn" onclick="clearOutput()">Clear</button>
+        </div>
+      </div>
+      <div id="lyrics-output"></div>
+
+      <div class="pronun-bar">
+        <button class="small-btn" id="pronun-btn" onclick="togglePronunciation()">
+          Show English Pronunciation
+        </button>
+      </div>
+
+      <div id="pronun-section" class="hidden">
+        <div class="output-bar">
+          <span>English Pronunciation</span>
+        </div>
+        <div id="pronun-output"></div>
+      </div>
+
+      <div class="followup-section">
+        <label for="followup-input">Want to change something?</label>
+        <div class="followup-row">
+          <input
+            type="text"
+            id="followup-input"
+            placeholder="e.g. translate to Spanish, make it more upbeat, add a bridge"
+            maxlength="500"
+          />
+          <button id="followup-btn" onclick="applyFollowup()">Apply</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
